@@ -1,0 +1,252 @@
+@import url(../fonts/FiraCode-VF.ttf);
+@import url(../fonts/SymbolsNerdFontMono-Regular.ttf);
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/*** Scrollbars (WebKit)
+*/
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-active);
+}
+
+@media (pointer: coarse) {
+    *::-webkit-scrollbar {
+        width: 7px;
+        height: 5px;
+    }
+
+    *::-webkit-scrollbar-thumb {
+        border-width: 1px;
+    }
+}
+
+/***/
+
+html {
+    font-size: 18px;
+    font-family: "Fira Code", "Symbols Nerd Font", "Courier New", monospace;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    overflow-x: hidden;
+
+    width: 100% !important;
+    min-height: 100dvh !important;
+}
+
+body {
+    width: 100%;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    line-height: 1.65;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--accent-primary);
+}
+
+p {
+    max-width: 65ch;
+    color: var(--text-primary);
+}
+
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: var(--accent-action);
+    text-decoration: none;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent-action-hover);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-action);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+code,
+pre {
+    font-family: inherit;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+}
+
+code {
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+}
+
+pre {
+    padding: 1rem;
+    overflow-x: auto;
+}
+
+pre code {
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    margin: 2rem 0;
+}
+
+/*** Shared Layout Primitives
+*/
+
+main {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    flex: 1 0 auto;
+}
+
+footer {
+    width: 100%;
+    margin: 1.5rem 0 0.5rem;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.2rem;
+}
+
+.copyright {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/*** Theme Switcher (Swatch Dots)
+*/
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.1rem;
+    background: transparent;
+    border: 0px;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.75rem;
+    line-height: inherit;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+    background-color: var(--bg-surface);
+}
+
+.theme-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    transition: background-color 0.2s ease;
+}
+
+.theme-name {
+    color: var(--text-primary);
+}
+
+/*** Accessibility Helpers
+*/
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

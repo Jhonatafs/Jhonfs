@@ -1,0 +1,72 @@
+body {
+    justify-content: center;
+    align-items: center;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 2rem 0 0.7rem;
+}
+
+header h1 span {
+    color: var(--accent-action);
+}
+
+#subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+    text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+    #subtitle {
+        font-size: 0.78rem;
+    }
+}
+
+nav[aria-label="Perfil e contato"] ul {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+nav[aria-label="Ecossistema"] ul {
+    display: flex;
+    flex-direction: column;
+    width: min(90vw, 480px);
+}
+
+nav[aria-label="Ecossistema"] a {
+    display: flex;
+    flex-direction: column;
+    padding: 0.3rem 0.2rem 0.3rem;
+    border: 1px solid transparent;
+    border-bottom-color: var(--border-subtle);
+}
+
+nav[aria-label="Ecossistema"] a:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-elevated);
+}
+
+nav[aria-label="Ecossistema"] .tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+nav[aria-label="Ecossistema"] .title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent-primary);
+}
+
+nav[aria-label="Ecossistema"] .desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}

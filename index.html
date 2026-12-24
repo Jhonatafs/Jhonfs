@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <!-- Primary Meta Tags -->
+        <title>JhonFs — Desenvolvedor de Software</title>
+        <meta name="title" content="JhonFs — Desenvolvedor de Software" />
+        <meta
+            name="description"
+            content="Hub central do ecossistema JhonFs. Currículo, projetos em Ciência da Computação, tradução do SICP em português e trilha de estudo autodidata 0x01."
+        />
+        <meta name="author" content="JhonFs" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://jhonfs.com/" />
+
+        <!-- Theme & Browser UI -->
+        <meta name="color-scheme" content="light dark" />
+        <meta
+            name="theme-color"
+            content="#f5f2ea"
+            media="(prefers-color-scheme: light)"
+        />
+        <meta
+            name="theme-color"
+            content="#1b1a18"
+            media="(prefers-color-scheme: dark)"
+        />
+
+        <!-- Open Graph / Social Sharing -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://jhonfs.com/" />
+        <meta
+            property="og:title"
+            content="JhonFs — Desenvolvedor de Software"
+        />
+        <meta
+            property="og:description"
+            content="Currículo, tradução do SICP em português e trilha autodidata em computação (0x01)."
+        />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:site_name" content="JhonFs Ecosystem" />
+
+        <!-- Twitter / X -->
+        <meta name="twitter:card" content="summary" />
+        <meta
+            name="twitter:title"
+            content="JhonFs — Desenvolvedor de Software"
+        />
+        <meta
+            name="twitter:description"
+            content="Currículo, tradução do SICP em português e trilha autodidata em computação (0x01)."
+        />
+
+        <!-- Favicon (minimal SVG fallback — no external request needed) -->
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%2326231f'/><text x='50%25' y='62%25' font-family='monospace' font-size='52' font-weight='bold' fill='%23f5f2ea' text-anchor='middle'>JF</text></svg>"
+        />
+
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="css/variables.css" />
+        <link rel="stylesheet" href="css/global.css" />
+        <link rel="stylesheet" href="css/index.css" />
+
+        <!-- Pre-render Theme Init (prevents flash of wrong theme) -->
+        <script>
+            (function () {
+                const saved = localStorage.getItem("theme");
+                if (saved) {
+                    document.documentElement.setAttribute("data-theme", saved);
+                    return;
+                }
+                const prefersDark = window.matchMedia(
+                    "(prefers-color-scheme: dark)",
+                ).matches;
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    prefersDark ? "dark" : "paper",
+                );
+            })();
+        </script>
+        <script src="js/theme.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <h1>Jhon<span>F</span>s</h1>
+            <p id="subtitle">Desenvolvedor de Software · Estudo Autodidata</p>
+        </header>
+
+        <nav aria-label="Perfil e contato">
+            <ul>
+                <li>
+                    <a href="/curriculum/index.html" class="link-primary"
+                        >currículo</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="https://github.com/Jhonatafs"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >github</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="https://www.linkedin.com/in/jhonataflores"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >linkedin</a
+                    >
+                </li>
+            </ul>
+        </nav>
+
+        <nav aria-label="Ecossistema">
+            <ul>
+                <li>
+                    <a href="https://sicp.jhonfs.com">
+                        <div>
+                            <span class="tag">[ livro ]</span>
+                            <span class="title">SICP em Português</span>
+                        </div>
+                        <span class="desc"
+                            >estrutura e interpretação de programas de
+                            computadores</span
+                        >
+                    </a>
+                </li>
+                <li>
+                    <a href="https://0x01.jhonfs.com">
+                        <div>
+                            <span class="tag">[ plataforma ]</span>
+                            <span class="title">0x01 Gradus</span>
+                        </div>
+                        <span class="desc"
+                            >plataforma gratuita de cursos — engenharia de
+                            software</span
+                        >
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <footer>
+            <p class="copyright">© 2023 – 2026 JhonFS Ecosystem.</p>
+            <button
+                type="button"
+                id="theme-toggle"
+                class="theme-toggle"
+                aria-label="Alternar tema de cores"
+            >
+                <span class="theme-label">Tema:</span>
+                <span id="theme-name" class="theme-name">papel</span>
+            </button>
+        </footer>
+    </body>
+</html>
